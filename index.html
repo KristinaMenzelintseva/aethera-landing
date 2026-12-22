@@ -453,6 +453,33 @@ main{overflow-x:clip}
 }
 @media (prefers-reduced-motion:reduce){[data-s],.hero{--p:1!important;--q:0!important}}
 
+
+/* inside the asset cards: every part follows the scroll with its own offset (--s) */
+.ac4 .card-g[data-s]{translate:var(--wx,0px) calc(var(--wy,0px) + (1 - var(--p))*70px);rotate:calc((1 - var(--p))*-2deg)}
+.ac4 .card-g[data-s] *{--k:clamp(0,calc((var(--p) - var(--s,0))/.42),1)}
+.ac4 .lbl{--s:0;translate:calc((1 - var(--k))*-40px) 0}
+.ac4 .big,.ac4 .mid{--s:.06;translate:calc((1 - var(--k))*-60px) 0;scale:calc(.9 + .1*var(--k));transform-origin:0 50%}
+.ac4 .bar:nth-child(1){--s:.14}.ac4 .bar:nth-child(2){--s:.24}.ac4 .bar:nth-child(3){--s:.34}
+.ac4 .bar{translate:calc((1 - var(--k))*70px) 0}
+.ac4 .bar .fl{clip-path:inset(0 calc((1 - var(--k))*100%) 0 0 round 20px)}
+.ac4 .w2 .gbtn{--s:.2;translate:0 calc((1 - var(--k))*40px)}
+.ac4 .gbtn .sq{rotate:calc((1 - var(--k))*-180deg)}
+.ac4 .w3 .bt hr{--s:.2;scale:var(--k) 1;transform-origin:0 50%}
+.ac4 .rows p:nth-child(1){--s:.28}.ac4 .rows p:nth-child(2){--s:.36}.ac4 .rows p:nth-child(3){--s:.44}
+.ac4 .rows p{translate:calc((1 - var(--k))*60px) 0}
+.ac4 .chart{--s:.04}
+.ac4 .chart .nd{rotate:calc((1 - var(--k))*-75deg)}
+.ac4 .chart .ctr{scale:calc(.8 + .2*var(--k))}
+.ac4 .chk li:nth-of-type(1){--s:.1}.ac4 .chk li:nth-of-type(2){--s:.18}.ac4 .chk li:nth-of-type(3){--s:.26}.ac4 .chk li:nth-of-type(4){--s:.34}
+.ac4 .chk hr:nth-of-type(1){--s:.14}.ac4 .chk hr:nth-of-type(2){--s:.22}.ac4 .chk hr:nth-of-type(3){--s:.3}
+.ac4 .chk li{translate:calc((1 - var(--k))*-50px) 0}
+.ac4 .chk li img{rotate:calc((1 - var(--k))*-90deg)}
+.ac4 .chk hr{scale:var(--k) 1;transform-origin:0 50%}
+.ac4 .pr{--s:.42;translate:0 calc((1 - var(--k))*40px)}
+.ac4 .pr .gbtn{--s:.5;translate:calc((1 - var(--k))*40px) 0}
+.ac4 .cap{translate:0 calc((1 - var(--p))*60px)}
+@media (max-width:1099px){.ac4 .card-g[data-s]{rotate:0deg}}
+
 /* ---------- check live website pill ---------- */
 .livepill{position:fixed;left:50%;bottom:24px;z-index:200;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;background:#202021;border-radius:1000px;color:#fff;box-shadow:0 12px 32px #0000008c;font:500 18px/24px "DM Sans",var(--pj);letter-spacing:-.7px;text-decoration:none;white-space:nowrap}
 .livepill i{width:32px;height:32px;border-radius:50%;background:#ffffff33;display:flex;align-items:center;justify-content:center}
@@ -640,7 +667,7 @@ main{overflow-x:clip}
   <div class="grid">
     <article class="ac4 c1 rv" data-s data-a="1.08" data-b=".42">
       <div class="ph"><img src="a/aa_c1.webp" alt="" loading="lazy"></div>
-      <div class="card-g w1">
+      <div class="card-g w1" data-s data-a=".95" data-b=".12">
         <div>
           <p class="lbl">Initial property appraisal</p>
           <p class="big" style="margin-top:11px" data-count data-delay=".65">$750.000+</p>
@@ -656,7 +683,7 @@ main{overflow-x:clip}
 
     <article class="ac4 c2 rv" data-s data-a="1.08" data-b=".42" style="--d:.12s">
       <div class="ph"><img src="a/aa_c2.webp" alt="A family having breakfast by a window" loading="lazy"></div>
-      <div class="card-g w2">
+      <div class="card-g w2" data-s data-a=".95" data-b=".12">
         <div class="v"><p class="lbl">Equity Appreciation (Year 1)</p><p class="mid" data-count data-delay=".65">+$98,450.00</p></div>
         <a class="gbtn" href="#capital"><span>View valuation details</span><i class="sq"><img src="a/arrow.svg" alt=""></i></a>
       </div>
@@ -665,7 +692,7 @@ main{overflow-x:clip}
 
     <article class="ac4 c3 rv" data-s data-a="1.08" data-b=".42">
       <div class="ph"><img src="a/aa_c3.webp" alt="" loading="lazy"><img class="sl" src="a/aa_c3b.webp" alt="" loading="lazy"></div>
-      <div class="card-g w3" id="w3">
+      <div class="card-g w3" id="w3" data-s data-a=".95" data-b=".12">
         <div class="tp">
           <p class="lbl">Asset capitalization</p>
           <p class="big" style="margin-top:11px" data-count data-delay=".65">$42M+</p>
@@ -698,7 +725,7 @@ main{overflow-x:clip}
 
     <article class="ac4 c4 rv" data-s data-a="1.08" data-b=".42" style="--d:.12s">
       <div class="ph"><img src="a/aa_c4.webp" alt="" loading="lazy"><img class="hl" src="a/aa_c4b.webp" alt="" loading="lazy"><img class="ex" src="a/aa_c4c.webp" alt="" loading="lazy"></div>
-      <div class="card-g w4">
+      <div class="card-g w4" data-s data-a=".95" data-b=".12">
         <div>
           <p class="lbl">Ecosystem digital twin</p>
           <ul class="chk">
