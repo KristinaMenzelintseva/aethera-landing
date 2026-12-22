@@ -328,6 +328,8 @@ main{overflow-x:clip}
 .cols h4{font-weight:400;font-size:16px;color:#959595;text-transform:uppercase}
 .cols a{font-size:14px;letter-spacing:-.03em;transition:color .3s;align-self:flex-start}
 .cols a:hover{color:#ffffffcc}
+/* footer items with no page or content behind them stay as plain text */
+.ft a.na{pointer-events:none;cursor:default}
 .ft hr{border:0;height:.4px;background:#95959566}
 .ft .bot{display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:1.25;letter-spacing:-.03em}
 .ft .bot div{display:flex;gap:16px}
@@ -1034,19 +1036,19 @@ main{overflow-x:clip}
     <div class="top">
       <div class="br">
         <p class="brand"><img src="a/logo_cube2.svg" alt=""><span><em>A</em><span>ethera</span></span></p>
-        <div class="soc"><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="a/in.svg" alt=""></a><a href="https://vimeo.com/" target="_blank" rel="noopener" aria-label="Vimeo"><img src="a/vimeo.svg" alt=""></a><a href="https://x.com/" target="_blank" rel="noopener" aria-label="X"><img src="a/x.svg" alt=""></a></div>
+        <div class="soc"><a class="na" aria-disabled="true" aria-label="LinkedIn"><img src="a/in.svg" alt=""></a><a class="na" aria-disabled="true" aria-label="Vimeo"><img src="a/vimeo.svg" alt=""></a><a class="na" aria-disabled="true" aria-label="X"><img src="a/x.svg" alt=""></a></div>
       </div>
       <div class="cols">
-        <div><h4>Models</h4><a href="#layout">Apartment 2B</a><a href="#layout">Canyon Ridge Unit</a><a href="#materials">Studio X</a><a href="#layout">Configuration</a></div>
-        <div><h4>Ecosystem</h4><a href="#ecosystem">Aethera Hub</a><a href="#ecosystem">Predictive climate</a><a href="#ecosystem">Energy Optimization</a><a href="#ecosystem">Digital twin</a></div>
-        <div><h4>Company</h4><a href="#top">Our Story</a><a href="#materials">Sustainability Report</a><a href="#assets">Journal</a><a href="#contact">Careers</a></div>
-        <div><h4>Inquiries</h4><a href="mailto:concierge@aethera.design">concierge@aethera.design</a><a href="tel:+18002384372">+1-800-AETHERA</a></div>
+        <div><h4>Models</h4><a href="#layout">Apartment 2B</a><a href="#layout">Canyon Ridge Unit</a><a class="na" aria-disabled="true">Studio X</a><a href="#layout">Configuration</a></div>
+        <div><h4>Ecosystem</h4><a class="na" aria-disabled="true">Aethera Hub</a><a href="#ecosystem">Predictive climate</a><a class="na" aria-disabled="true">Energy Optimization</a><a href="#ecosystem">Digital twin</a></div>
+        <div><h4>Company</h4><a class="na" aria-disabled="true">Our Story</a><a class="na" aria-disabled="true">Sustainability Report</a><a class="na" aria-disabled="true">Journal</a><a class="na" aria-disabled="true">Careers</a></div>
+        <div><h4>Inquiries</h4><a class="na" aria-disabled="true">concierge@aethera.design</a><a class="na" aria-disabled="true">+1-800-AETHERA</a></div>
       </div>
     </div>
     <hr>
     <div class="bot">
       <p>Copyright © 2026 Aethera Studio</p>
-      <div><a href="#faq">Terms &amp; Conditions</a><a href="#faq">Privacy policy</a></div>
+      <div><a class="na" aria-disabled="true">Terms &amp; Conditions</a><a class="na" aria-disabled="true">Privacy policy</a></div>
     </div>
     <p class="note">Concept design. Aethera is a fictional brand; awards, prices and figures are illustrative.</p>
   </div>
