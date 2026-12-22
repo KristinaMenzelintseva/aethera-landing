@@ -502,26 +502,67 @@ main{overflow-x:clip}
 @keyframes kb{from{scale:1}to{scale:1.08}}
 @keyframes beam{0%,100%{opacity:.7;scale:1}50%{opacity:1;scale:1.12 1.05}}
 @keyframes ember{0%{opacity:.85;scale:1}35%{opacity:1;scale:1.03}65%{opacity:.7;scale:1.06}100%{opacity:.9;scale:1.02}}
-@keyframes sheen{0%{translate:-120% 0}55%,100%{translate:120% 0}}
-@property --na{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes sway{0%,100%{rotate:calc(var(--na) - 2deg)}50%{rotate:calc(var(--na) + 2.5deg)}}
 @keyframes nudge{0%,72%,100%{translate:0 0}80%{translate:4px 0}88%{translate:-1px 0}}
 .ac4 .ph img{animation:kb 16s ease-in-out infinite alternate;transform-origin:50% 60%}
 .c2 .ph img{animation-duration:19s}.c3 .ph img{animation-duration:21s}.c4 .ph img{animation-duration:18s}
 .c3 .ph .sl{animation:beam 7s ease-in-out infinite;transform-origin:70% 0}
 .c4 .ph .hl{animation:ember 5.3s ease-in-out infinite;transform-origin:50% 100%}
 .c4 .ph .ex{animation:ember 7.1s ease-in-out infinite reverse;transform-origin:50% 100%}
-.ac4 .bar .fl::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 30%,#ffffff80 50%,#fff0 70%);animation:sheen 3.8s ease-in-out infinite}
-.ac4 .bar:nth-child(2) .fl::after{animation-delay:.5s}.ac4 .bar:nth-child(3) .fl::after{animation-delay:1s}
-.chart .swy{position:absolute;inset:0;transform-origin:165px 181px;animation:sway 5.5s ease-in-out infinite;transition:--na 1.4s cubic-bezier(.3,1.2,.4,1)}
-.ac4 .gbtn .sq img{animation:nudge 3.2s ease-in-out infinite}
-.ac4 .chk li{transition:padding .5s var(--ease),opacity .5s}
-.ac4 .chk.cy li{opacity:.6}
-.ac4 .chk.cy li.on{opacity:1;padding-left:6px}
-.ac4 .chk li img{transition:rotate .8s var(--ease),scale .5s var(--ease)}
-.ac4 .chk li.on img{scale:1.25}
+.chart .swy{position:absolute;inset:0;transform-origin:165px 181px;transition:rotate 1.7s cubic-bezier(.3,1.25,.4,1)}
 .ac4:not(.in) *,.ac4:not(.in) *::after{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.ac4 *,.ac4 *::after{animation:none!important}}
+
+
+/* ---------- Asset Architecture: looping product stories ----------
+   Each card plays a short demo of what the widget does, then rests and repeats:
+   1 appraisal scan, 2 valuation breakdown opened by a cursor, 3 gauge sweep, 4 system check. */
+.ac4 .card-g{position:relative}
+/* 1 — scan */
+.w1 .scan{position:absolute;left:0;right:0;top:0;height:70px;pointer-events:none;translate:0 -80px;opacity:0;
+  background:linear-gradient(#fff0,#ffffff0d 60%,#ffffff2e);border-bottom:1px solid #ffffffa6}
+.w1.run .scan{opacity:1;translate:0 360px;transition:translate 2.6s cubic-bezier(.45,.05,.55,.95),opacity .3s}
+.ok{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-right:8px;border-radius:50%;background:#fff;vertical-align:-2px;scale:0;transition:scale .5s cubic-bezier(.3,1.6,.5,1)}
+.ok svg{width:10px;height:10px}
+.bar .t .ok{margin-left:auto;align-self:center}
+.bar.v .ok{scale:1}
+.vchip{position:absolute;top:22px;right:16px;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#ffffff26;font:500 12px/1 var(--in);color:#fff;opacity:0;translate:0 -6px;transition:opacity .5s,translate .6s var(--ease)}
+.vchip i{width:6px;height:6px;border-radius:50%;background:#b9d79a}
+.w1.done .vchip{opacity:1;translate:0 0}
+/* 2 — cursor opens the valuation breakdown */
+.cur{position:absolute;left:0;top:0;z-index:5;width:22px;height:22px;pointer-events:none;opacity:0;translate:var(--cx,400px) var(--cy,480px);
+  transition:translate 1.2s cubic-bezier(.6,0,.25,1),opacity .4s,scale .15s;filter:drop-shadow(0 2px 4px #0000004d)}
+.cur.on{opacity:1}.cur.dn{scale:.82}
+.ac4 .gbtn{transition:scale .15s}.ac4 .gbtn.dn{scale:.95}
+.js .ac4 .card-g.w2{transition:opacity .9s var(--ease) calc(var(--d,0s) + .35s),transform 1.2s var(--ease) calc(var(--d,0s) + .35s),height .6s var(--ease)}
+.w2.open{height:300px}
+.brk{display:grid;gap:8px;margin-top:14px;opacity:0;translate:0 -6px;transition:opacity .4s,translate .5s var(--ease)}
+.w2.open .brk{opacity:1;translate:0 0;transition-delay:.2s}
+.brk p{display:flex;justify-content:space-between;font:500 13px/1.3 var(--in);color:#ffffffc7}
+.brk p b{font-weight:500;color:#fff}
+.brk i{display:block;height:3px;border-radius:3px;background:#ffffff2e;margin-top:4px;overflow:hidden}
+.brk i::after{content:"";display:block;height:100%;width:var(--w);background:#fff;scale:0 1;transform-origin:0 50%;transition:scale .9s var(--ease) .35s}
+.w2.open .brk i::after{scale:1 1}
+/* 3 — gauge sweep */
+.chart.back .swy{rotate:-118deg;transition:rotate .7s cubic-bezier(.5,0,.75,0)}
+.chart.back .acw{clip-path:inset(0 100% 0 0)!important;transition:clip-path .7s cubic-bezier(.5,0,.75,0)!important}
+.ac4 .rows p{transition:opacity .4s}
+.rows.hl p{opacity:.45}.rows.hl p.on{opacity:1}
+/* 4 — system check */
+.chk li{position:relative}
+.chk li .st{position:absolute;left:0;top:50%;width:16px;height:16px;margin-top:-8px;opacity:0;transition:opacity .25s}
+.chk li .st::before{content:"";position:absolute;inset:1px;border-radius:50%;border:2px solid #ffffff38;border-top-color:#fff;animation:spin .7s linear infinite}
+.chk li .st svg{position:absolute;inset:0;width:16px;height:16px;opacity:0;scale:.4;transition:opacity .25s,scale .45s cubic-bezier(.3,1.6,.5,1)}
+.chk li.run>img,.chk li.ok2>img{opacity:0}
+.ac4 .chk li>img{transition:rotate .8s var(--ease),opacity .25s}
+.chk li.run .st,.chk li.ok2 .st{opacity:1}
+.chk li.ok2 .st::before{opacity:0}
+.chk li.ok2 .st svg{opacity:1;scale:1}
+@keyframes spin{to{rotate:360deg}}
+.toast{position:absolute;left:50%;top:22px;z-index:4;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:#ffffff2e;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font:500 13px/1 var(--in);color:#fff;white-space:nowrap;opacity:0;translate:-50% -14px;transition:opacity .45s,translate .6s var(--ease)}
+.toast i{width:7px;height:7px;border-radius:50%;background:#b9d79a}
+.toast span{color:#ffffff99}
+.c4.tst .toast{opacity:1;translate:-50% 0}
+@media (max-width:1099px){.w2.open{height:auto}.toast{top:12px}}
 
 /* ---------- check live website pill ---------- */
 .livepill{position:fixed;left:50%;bottom:24px;z-index:200;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;background:#202021;border-radius:1000px;color:#fff;box-shadow:0 12px 32px #0000008c;font:500 18px/24px "DM Sans",var(--pj);letter-spacing:-.7px;text-decoration:none;white-space:nowrap}
@@ -1021,7 +1062,7 @@ function k(){var z=parseFloat(document.body.style.zoom)||1;lp.style.zoom=z!==1?1
 
   /* progress bars: mockup widths on desktop, proportional below */
   var fls=[].slice.call(document.querySelectorAll('.fl'));
-  function bars(){fls.forEach(function(f){var on=f.closest('.in');var w=+f.dataset.w*(+f.dataset.k||1);if(!desk()){var tr=f.parentNode.clientWidth-16;w=tr*w/432}f.style.width=on?w+'px':'0px'})}
+  function bars(){fls.forEach(function(f){var on=f.closest('.in');var w=+f.dataset.w;if(!desk()){var tr=f.parentNode.clientWidth-16;w=tr*w/432}f.style.width=on?w+'px':'0px'})}
 
   /* count up */
   function parse(t){var m=t.match(/\d[\d.,]*/);if(!m)return null;var s=m[0],th='',dec=0,ds='.';
@@ -1046,49 +1087,64 @@ function k(){var z=parseFloat(document.body.style.zoom)||1;lp.style.zoom=z!==1?1
     else if(!e.isIntersecting){el.classList.remove('in');el.querySelectorAll('[data-count]').forEach(function(c){c.dataset.run=(+c.dataset.run||0)+1;if(c.dataset.orig)c.textContent=c.dataset.orig});bars()}})},{threshold:[0,.15]});
   document.querySelectorAll(REP).forEach(function(el){rio.observe(el)});
 
-  /* Asset Architecture: live figures. Every number in the four cards keeps moving while the
-     block is on screen; on leaving, everything returns to the mockup values. */
+  /* Asset Architecture: looping product stories (see CSS). A story starts ~2.8s after its card
+     is revealed, repeats while the card is on screen and is reset the moment the card leaves. */
   (function(){if(R)return;
-    var Q=function(c){return document.querySelector(c)};
-    var c1=Q('.c1'),c2=Q('.c2'),c3=Q('.c3'),c4=Q('.c4');
-    function th(n,sep){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,sep)}
-    /* tween a number shown in el from its current value to v */
-    var EP={c1:0,c2:0,c3:0,c4:0};
-    function tw(n,el,o,v,f){var a=o.v,t0=performance.now(),ep=EP[n];o.v=v;(function s(t){if(EP[n]!==ep||o.v!==v)return;var k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=f(a+(v-a)*e);if(k<1)requestAnimationFrame(s)})(t0)}
-    function walk(v,step,lo,hi){v+=(Math.random()*2-1)*step;return Math.max(lo,Math.min(hi,v))}
-    var bigs=[c1.querySelector('.big'),c3.querySelector('.big')];
-    var pc1=[].slice.call(c1.querySelectorAll('.bar .t span:last-child')),fl1=[].slice.call(c1.querySelectorAll('.bar .fl'));
-    var rows=[].slice.call(c3.querySelectorAll('.rows span:last-child')),irr=c3.querySelector('.ctr b'),swy=c3.querySelector('.swy');
-    var mid2=c2.querySelector('.mid'),mid4=c4.querySelector('.pr .mid span');
-    var lis=[].slice.call(c4.querySelectorAll('.chk li')),ul=c4.querySelector('.chk');
-    /* per-card state; leaving the screen puts that card back to the mockup values */
-    var OWN={c1:[bigs[0]].concat(pc1),c2:[mid2],c3:[bigs[1],irr].concat(rows),c4:[mid4]},INIT=new Map();
-    Object.keys(OWN).forEach(function(n){OWN[n].forEach(function(el){INIT.set(el,el.textContent)})});
-    var S={t:{c1:0,c2:0,c3:0,c4:0},k:0};
-    function rs(n){EP[n]++;S.t[n]=0;OWN[n].forEach(function(el){el.textContent=INIT.get(el)});
-      if(n==='c1'){S.a={v:750000};S.b=[{v:40},{v:25},{v:30}];fl1.forEach(function(f){f.dataset.k=1})}
-      if(n==='c2')S.m={v:98450};
-      if(n==='c3'){S.g={v:42};S.i={v:12.4};S.rw=[44,30,26];swy.style.setProperty('--na','0deg')}
-      if(n==='c4'){S.p={v:560};S.k=0;ul.classList.remove('cy');lis.forEach(function(l){l.classList.remove('on')})}}
-    ['c1','c2','c3','c4'].forEach(rs);
-    var base=[40,25,30];
-    setInterval(function(){
-      var on=function(c,n){if(!c.classList.contains('in')){if(S.t[n])rs(n);return false}return ++S.t[n]>2};
-      if(on(c1,'c1')){
-        tw('c1',bigs[0],S.a,Math.round(walk(S.a.v,6500,738000,768000)/100)*100,function(x){return '$'+th(Math.round(x),'.')+'+'});
-        S.b.forEach(function(o,i){var nv=Math.round(walk(o.v,3,base[i]-6,base[i]+6));tw('c1',pc1[i],o,nv,function(x){return Math.round(x)+'%'});fl1[i].dataset.k=(nv/base[i]).toFixed(3)});bars()}
-      if(on(c2,'c2'))tw('c2',mid2,S.m,S.m.v+3+Math.random()*22,function(x){return '+$'+th(x.toFixed(2).split('.')[0],',')+'.'+x.toFixed(2).split('.')[1]});
-      if(on(c3,'c3')){
-        tw('c3',bigs[1],S.g,+walk(S.g.v,.35,41.4,43.2).toFixed(1),function(x){return '$'+x.toFixed(1)+'M+'});
-        var ni=+walk(S.i.v,.25,11.8,13.2).toFixed(1);tw('c3',irr,S.i,ni,function(x){return x.toFixed(1)+'%'});
-        swy.style.setProperty('--na',((ni-12.4)*9.5).toFixed(1)+'deg');
-        var a=Math.floor(Math.random()*3),b=(a+1+Math.floor(Math.random()*2))%3,d=1+Math.floor(Math.random()*2);
-        if(S.rw[a]-d>=20&&S.rw[b]+d<=50){S.rw[a]-=d;S.rw[b]+=d}
-        rows.forEach(function(el,i){el.textContent=S.rw[i]+'%'})}
-      if(on(c4,'c4')){ul.classList.add('cy');lis.forEach(function(l,j){l.classList.toggle('on',j===S.k)});S.k=(S.k+1)%lis.length;
-        if(Math.random()<.35)tw('c4',mid4,S.p,Math.round(walk(S.p.v,25,520,610)),function(x){return '$'+Math.round(x)})}
-    },1600)})();
+    var CK='<svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="#151412" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var CKw='<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#fff"/><path d="M4.5 8.3l2.4 2.4 4.6-5.2" fill="none" stroke="#151412" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function el(t,c,h){var e=document.createElement(t);e.className=c;if(h)e.innerHTML=h;return e}
+    function off(e,anc){var x=0,y=0;while(e&&e!==anc){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return[x,y]}
+    /* tiny timeline runner: steps are [ms, fn]; each run gets an epoch so a reset cancels it */
+    function story(card,len,steps,reset){var ep=0,live=false,t=null;
+      function go(){var me=++ep;steps.forEach(function(s){setTimeout(function(){if(me===ep)s[1]()},s[0])});t=setTimeout(function(){if(me===ep)go()},len)}
+      setInterval(function(){var on=card.classList.contains('in');
+        if(on&&!live){live=true;var me=++ep;setTimeout(function(){if(me===ep)go()},2800)}
+        if(!on&&live){live=false;ep++;clearTimeout(t);reset()}},300)}
 
+    /* 1 — appraisal scan */
+    var c1=document.querySelector('.c1'),w1=c1.querySelector('.w1'),b1=[].slice.call(w1.querySelectorAll('.bar'));
+    w1.appendChild(el('div','scan'));w1.appendChild(el('p','vchip','<i></i>Validated'));
+    b1.forEach(function(b){var sp=b.querySelector('.t span:last-child');sp.parentNode.insertBefore(el('span','ok',CK),sp)});
+    function r1(){w1.classList.remove('run','done');b1.forEach(function(b){b.classList.remove('v')})}
+    story(c1,8200,[[0,function(){r1();void w1.offsetWidth;w1.classList.add('run')}],
+      [1350,function(){b1[0].classList.add('v')}],[1750,function(){b1[1].classList.add('v')}],[2150,function(){b1[2].classList.add('v')}],
+      [2700,function(){w1.classList.add('done')}],[2800,function(){w1.classList.remove('run')}],
+      [6600,function(){w1.classList.remove('done');b1.forEach(function(b){b.classList.remove('v')})}]],r1);
+
+    /* 2 — a cursor opens the valuation breakdown (figures sum to the headline +$98,450.00) */
+    var c2=document.querySelector('.c2'),w2=c2.querySelector('.w2'),btn=w2.querySelector('.gbtn');
+    var brk=el('div','brk','<p><span>Land value</span><b>+$41,200</b></p><i style="--w:42%"></i><p><span>Construction</span><b>+$38,900</b></p><i style="--w:39.5%"></i><p><span>Market uplift</span><b>+$18,350</b></p><i style="--w:18.5%"></i>');
+    w2.appendChild(brk);
+    var cur=el('div','cur','<svg viewBox="0 0 22 22"><path d="M4 2.5l13.5 8.2-6 1.3-3.2 5.6z" fill="#fff" stroke="#151412" stroke-width="1.3" stroke-linejoin="round"/></svg>');c2.appendChild(cur);
+    function at(x,y){cur.style.setProperty('--cx',x+'px');cur.style.setProperty('--cy',y+'px')}
+    function home(){at(c2.offsetWidth*.72,c2.offsetHeight*.86)}
+    function r2(){w2.classList.remove('open');cur.classList.remove('on','dn');btn.classList.remove('dn');home()}
+    home();
+    story(c2,8000,[[0,function(){home();cur.classList.add('on')}],
+      [350,function(){var o=off(btn,c2);at(o[0]+btn.offsetWidth*.62,o[1]+btn.offsetHeight*.55)}],
+      [1700,function(){cur.classList.add('dn');btn.classList.add('dn')}],
+      [1880,function(){cur.classList.remove('dn');btn.classList.remove('dn');w2.classList.add('open')}],
+      [2400,function(){var o=off(btn,c2);at(o[0]+btn.offsetWidth+40,o[1]+70)}],
+      [3400,function(){cur.classList.remove('on')}],
+      [6300,function(){w2.classList.remove('open')}]],r2);
+
+    /* 3 — gauge falls back to zero and climbs to 12.4%, then each funding source is pointed out */
+    var c3=document.querySelector('.c3'),ch=c3.querySelector('.chart'),irr=c3.querySelector('.ctr b'),rw=c3.querySelector('.rows'),rp=[].slice.call(rw.querySelectorAll('p'));
+    function cnt(){var t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1500),e=1-Math.pow(1-k,3);irr.textContent=(12.4*e).toFixed(1)+'%';if(k<1)requestAnimationFrame(f)})(t0)}
+    function r3(){ch.classList.remove('back');rw.classList.remove('hl');rp.forEach(function(p){p.classList.remove('on')});irr.textContent='12.4%'}
+    story(c3,9000,[[0,function(){ch.classList.add('back')}],[750,function(){ch.classList.remove('back');cnt()}],
+      [2700,function(){rw.classList.add('hl');rp[0].classList.add('on')}],[3500,function(){rp[0].classList.remove('on');rp[1].classList.add('on')}],
+      [4300,function(){rp[1].classList.remove('on');rp[2].classList.add('on')}],[5100,function(){rw.classList.remove('hl');rp[2].classList.remove('on')}]],r3);
+
+    /* 4 — system check: each service spins, then turns into a tick; a toast confirms */
+    var c4=document.querySelector('.c4'),li=[].slice.call(c4.querySelectorAll('.chk li'));
+    li.forEach(function(l){l.insertBefore(el('span','st',CKw),l.firstChild)});
+    var toast=el('div','toast','<i></i>All systems nominal <span>· just now</span>');c4.appendChild(toast);
+    function r4(){c4.classList.remove('tst');li.forEach(function(l){l.classList.remove('run','ok2')})}
+    var st4=[[0,r4]];li.forEach(function(l,i){st4.push([i*650,function(){l.classList.add('run')}]);st4.push([i*650+700,function(){l.classList.remove('run');l.classList.add('ok2')}])});
+    st4.push([li.length*650+500,function(){c4.classList.add('tst')}]);st4.push([6400,function(){c4.classList.remove('tst')}]);st4.push([6900,function(){li.forEach(function(l){l.classList.remove('ok2')})}]);
+    story(c4,8400,st4,r4);
+  })();
   /* rooms */
   var tabs=[].slice.call(document.querySelectorAll('#tabs button')),rms=[].slice.call(stk.querySelectorAll('.rm')),cur=0;
   var ORDER=[[2,0,3,1],[3,1,0,2],[0,2,1,3],[1,3,2,0]]; /* [top, center, bottom, hidden] for each tab */
