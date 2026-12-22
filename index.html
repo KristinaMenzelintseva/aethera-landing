@@ -340,11 +340,62 @@ ul{list-style:none}
 .js .rx.in{opacity:1;transform:none}
 .js .rs{opacity:0;transform:scale(.94);transition:opacity 1s var(--ease),transform 1.3s var(--ease);transition-delay:var(--d,0s)}
 .js .rs.in{opacity:1;transform:none}
-.js .ac4 .ph img{transform:scale(1.12);transition:transform 1.8s var(--ease)}
-.js .ac4.in .ph img{transform:none}
+.ac4 .ph img{translate:var(--hx,0px) calc(var(--py,0px) + var(--hy,0px));transform:scale(1.1)}
+.ac4 .card-g{translate:var(--wx,0px) var(--wy,0px)}
+/* asset cards: the card opens like a window, then its widget assembles step by step */
+.js .ac4.rv{opacity:1;transform:translateY(70px);clip-path:inset(16% 8% 0 8% round 20px);transition:transform 1.3s var(--ease),clip-path 1.3s var(--ease);transition-delay:var(--d,0s)}
+.js .ac4.rv.in{transform:none;clip-path:inset(0 0 0 0 round 20px)}
+.js .ac4 .ph img{transform:scale(1.32);transition:transform 2.4s var(--ease) var(--d,0s),translate .9s cubic-bezier(.2,.7,.2,1)}
+.js .ac4.in .ph img{transform:scale(1.1)}
+.js .ac4 .card-g{opacity:0;transform:translateY(40px) scale(.95);transition:opacity .9s var(--ease) calc(var(--d,0s) + .35s),transform 1.2s var(--ease) calc(var(--d,0s) + .35s),translate .9s cubic-bezier(.2,.7,.2,1)}
+.js .ac4.in .card-g{opacity:1;transform:none}
+.js .ac4 .cap{clip-path:inset(0 0 100% 0);transform:translateY(26px);transition:clip-path 1.1s var(--ease) calc(var(--d,0s) + .7s),transform 1.2s var(--ease) calc(var(--d,0s) + .7s)}
+.js .ac4.in .cap{clip-path:inset(-10% -5% -20% -5%);transform:none}
+.js .ac4 .lbl,.js .ac4 .big,.js .ac4 .mid{opacity:0;transform:translateY(12px);transition:opacity .7s,transform .9s var(--ease)}
+.js .ac4.in .lbl,.js .ac4.in .big,.js .ac4.in .mid{opacity:1;transform:none}
+.js .ac4.in .lbl{transition-delay:calc(var(--d,0s) + .55s)}
+.js .ac4.in .big,.js .ac4.in .mid{transition-delay:calc(var(--d,0s) + .65s)}
+.js .ac4 .bar .t{opacity:0;transform:translateX(-12px);transition:opacity .6s,transform .8s var(--ease)}
+.js .ac4.in .bar .t{opacity:1;transform:none}
+.js .ac4 .bar:nth-child(1) .t,.js .ac4 .bar:nth-child(1) .fl{transition-delay:.8s}
+.js .ac4 .bar:nth-child(2) .t,.js .ac4 .bar:nth-child(2) .fl{transition-delay:.95s}
+.js .ac4 .bar:nth-child(3) .t,.js .ac4 .bar:nth-child(3) .fl{transition-delay:1.1s}
+.js .ac4 .gbtn{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .8s var(--ease);transition-delay:calc(var(--d,0s) + .85s)}
+.js .ac4.in .gbtn{opacity:1;transform:none}
+.js .ac4 .gbtn .sq{transform:scale(.3) rotate(-90deg);transition:transform .8s cubic-bezier(.3,1.5,.5,1) calc(var(--d,0s) + 1.05s)}
+.js .ac4.in .gbtn .sq{transform:none}
+.js .ac4.in .gbtn:hover .sq{transform:translateX(3px);transition-delay:0s}
+.js .ac4 .w3 .bt hr,.js .ac4 .chk hr{transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease)}
+.js .ac4.in .w3 .bt hr,.js .ac4.in .chk hr{transform:none}
+.js .ac4.in .w3 .bt hr{transition-delay:1.2s}
+.js .ac4 .rows p{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .8s var(--ease)}
+.js .ac4.in .rows p{opacity:1;transform:none}
+.js .ac4.in .rows p:nth-child(1){transition-delay:1.3s}.js .ac4.in .rows p:nth-child(2){transition-delay:1.42s}.js .ac4.in .rows p:nth-child(3){transition-delay:1.54s}
+.js .chart .tk{opacity:0;transform:translateY(4px);transition:opacity .5s,transform .6s var(--ease)}
+.js .in .chart .tk{opacity:1;transform:none}
+.js .chart .ctr{opacity:0;transform:scale(.85);transition:opacity .8s,transform 1s var(--ease) 1.2s}
+.js .in .chart .ctr{opacity:1;transform:none;transition-delay:1.2s}
+.js .chart .e19,.js .chart .e20{opacity:0;transition:opacity .6s .5s}
+.js .in .chart .e19,.js .in .chart .e20{opacity:1}
+.js .ac4 .chk li img{rotate:0deg;transition:rotate .8s var(--ease)}
+.js .ac4.in .chk li img{rotate:90deg}
+.js .ac4.in .chk hr:nth-of-type(1){transition-delay:.7s}.js .ac4.in .chk hr:nth-of-type(2){transition-delay:.85s}.js .ac4.in .chk hr:nth-of-type(3){transition-delay:1s}
+.js .ac4.in .chk li:nth-of-type(1) img{transition-delay:.75s}.js .ac4.in .chk li:nth-of-type(2) img{transition-delay:.9s}.js .ac4.in .chk li:nth-of-type(3) img{transition-delay:1.05s}.js .ac4.in .chk li:nth-of-type(4) img{transition-delay:1.2s}
+.js .ac4 .pr{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .9s var(--ease)}
+.js .ac4.in .pr{opacity:1;transform:none;transition-delay:1.25s}
+.js .ac4 .pr .gbtn{transition-delay:1.4s}
+/* section title: lines rise out of a mask */
+.ml{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .08em;margin:0 -.06em -.08em}
+.ml>span{display:inline-block}
+.js .assets .hd.rv{opacity:1;transform:none}
+.js .assets .hd .ml>span{transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.js .assets .hd.in .ml>span{transform:none}
+.js .assets .hd.in .ml:nth-of-type(2)>span{transition-delay:.12s}
+.js .assets .hd .sub{opacity:0;transform:translateY(14px);transition:opacity .8s .3s,transform 1s var(--ease) .3s}
+.js .assets .hd.in .sub{opacity:1;transform:none}
 .js .chk li{opacity:0;transform:translateX(-12px);transition:opacity .6s,transform .7s var(--ease)}
 .js .in .chk li{opacity:1;transform:none}
-.js .in .chk li:nth-of-type(1){transition-delay:.35s}.js .in .chk li:nth-of-type(2){transition-delay:.5s}.js .in .chk li:nth-of-type(3){transition-delay:.65s}.js .in .chk li:nth-of-type(4){transition-delay:.8s}
+.js .in .chk li:nth-of-type(1){transition-delay:.65s}.js .in .chk li:nth-of-type(2){transition-delay:.8s}.js .in .chk li:nth-of-type(3){transition-delay:.95s}.js .in .chk li:nth-of-type(4){transition-delay:1.1s}
 .js .bul li{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .8s var(--ease)}
 .js .bul.in li{opacity:1;transform:none}
 /* hero intro */
@@ -538,7 +589,7 @@ ul{list-style:none}
 <!-- ========== ASSET ARCHITECTURE ========== -->
 <section class="W assets" id="assets">
   <div class="hd rv">
-    <h2 class="h2">Asset Architecture:<br><span class="it">Building Sustainable Equity</span></h2>
+    <h2 class="h2"><span class="ml"><span>Asset Architecture:</span></span><br><span class="ml"><span class="it">Building Sustainable Equity</span></span></h2>
     <p class="sub">Future-proof your capital at a glance</p>
   </div>
   <div class="grid">
@@ -547,12 +598,12 @@ ul{list-style:none}
       <div class="card-g w1">
         <div>
           <p class="lbl">Initial property appraisal</p>
-          <p class="big" style="margin-top:11px" data-count>$750.000+</p>
+          <p class="big" style="margin-top:11px" data-count data-delay=".65">$750.000+</p>
         </div>
         <div class="bars">
-          <div class="bar"><p class="t"><span>High-End engineering &amp; autonomy</span><span>40%</span></p><div class="tk"><div class="fl" data-w="268"><img src="a/aa_bar1.png" alt=""></div></div></div>
-          <div class="bar"><p class="t"><span>Prime land equity</span><span>25%</span></p><div class="tk"><div class="fl" data-w="113"><img src="a/aa_bar2.png" alt=""></div></div></div>
-          <div class="bar"><p class="t"><span>Architectural materials (FSC/LEED)</span><span>30%</span></p><div class="tk"><div class="fl" data-w="187"><img src="a/aa_bar3.png" alt=""></div></div></div>
+          <div class="bar"><p class="t"><span>High-End engineering &amp; autonomy</span><span data-count data-delay=".8">40%</span></p><div class="tk"><div class="fl" data-w="268"><img src="a/aa_bar1.png" alt=""></div></div></div>
+          <div class="bar"><p class="t"><span>Prime land equity</span><span data-count data-delay=".95">25%</span></p><div class="tk"><div class="fl" data-w="113"><img src="a/aa_bar2.png" alt=""></div></div></div>
+          <div class="bar"><p class="t"><span>Architectural materials (FSC/LEED)</span><span data-count data-delay="1.1">30%</span></p><div class="tk"><div class="fl" data-w="187"><img src="a/aa_bar3.png" alt=""></div></div></div>
         </div>
       </div>
       <p class="cap">Our systems validate each material to ensure the capital sustainability of the facility</p>
@@ -561,7 +612,7 @@ ul{list-style:none}
     <article class="ac4 c2 rv" style="--d:.12s">
       <div class="ph"><img src="a/aa_c2.webp" alt="A family having breakfast by a window" loading="lazy"></div>
       <div class="card-g w2">
-        <div class="v"><p class="lbl">Equity Appreciation (Year 1)</p><p class="mid" data-count>+$98,450.00</p></div>
+        <div class="v"><p class="lbl">Equity Appreciation (Year 1)</p><p class="mid" data-count data-delay=".65">+$98,450.00</p></div>
         <a class="gbtn" href="#capital"><span>View valuation details</span><i class="sq"><img src="a/arrow.svg" alt=""></i></a>
       </div>
       <p class="cap">Your capital is protected<br>by a 10-year structural guarantee</p>
@@ -572,24 +623,24 @@ ul{list-style:none}
       <div class="card-g w3" id="w3">
         <div class="tp">
           <p class="lbl">Asset capitalization</p>
-          <p class="big" style="margin-top:11px" data-count>$42M+</p>
+          <p class="big" style="margin-top:11px" data-count data-delay=".65">$42M+</p>
         </div>
         <div class="bt">
           <hr>
-          <div class="rows"><p><span>Institutional</span><span>44%</span></p><p><span>Sponsor equity</span><span>30%</span></p><p><span>Presale</span><span>26%</span></p></div>
+          <div class="rows"><p><span>Institutional</span><span data-count data-delay="1.3">44%</span></p><p><span>Sponsor equity</span><span data-count data-delay="1.42">30%</span></p><p><span>Presale</span><span data-count data-delay="1.54">26%</span></p></div>
         </div>
         <div class="chart" id="chart" aria-label="Average annual IRR 12.4%">
           <div class="ul"><div><img src="a/g_union.svg" alt=""></div></div>
           <div class="df"><img src="a/g_default.svg" alt=""></div>
           <div class="acw"><div><img src="a/g_active.svg" alt=""></div></div>
-          <p class="tk" style="left:-22.88px;top:168.68px">0%</p>
-          <p class="tk" style="left:-5px;top:89px">3%</p>
-          <p class="tk" style="left:309px;top:89px">17%</p>
-          <p class="tk" style="left:60.21px;top:16.91px">7%</p>
-          <p class="tk" style="left:248px;top:17px">13%</p>
-          <p class="tk" style="left:154px;top:0">10%</p>
-          <p class="tk" style="left:329.71px;top:168.68px">20%</p>
-          <div class="ctr"><b data-count>12.4%</b><span>Avg. annual IRR</span></div>
+          <p class="tk" style="left:-22.88px;top:168.68px;transition-delay:0.3s">0%</p>
+          <p class="tk" style="left:-5px;top:89px;transition-delay:0.42s">3%</p>
+          <p class="tk" style="left:309px;top:89px;transition-delay:0.9s">17%</p>
+          <p class="tk" style="left:60.21px;top:16.91px;transition-delay:0.54s">7%</p>
+          <p class="tk" style="left:248px;top:17px;transition-delay:0.78s">13%</p>
+          <p class="tk" style="left:154px;top:0;transition-delay:0.66s">10%</p>
+          <p class="tk" style="left:329.71px;top:168.68px;transition-delay:1.02s">20%</p>
+          <div class="ctr"><b data-count data-delay=".3">12.4%</b><span>Avg. annual IRR</span></div>
           <div class="nd">
             <div class="ndl"><div><div><img src="a/g_needle.svg" alt=""></div></div></div>
             <div class="pl"><div><div><img src="a/g_poly.svg" alt=""></div></div></div>
@@ -613,7 +664,7 @@ ul{list-style:none}
           </ul>
         </div>
         <div class="pr">
-          <p class="mid">$560<span>/mo</span></p>
+          <p class="mid"><span data-count data-delay="1.3" style="color:#fff">$560</span><span>/mo</span></p>
           <a class="gbtn" href="#ecosystem"><span>Subscribe</span><i class="sq"><img src="a/arrow.svg" alt=""></i></a>
         </div>
       </div>
@@ -858,8 +909,8 @@ function k(){var z=parseFloat(document.body.style.zoom)||1;lp.style.zoom=z!==1?1
     else{var q=s.match(/[.,](\d+)$/);if(q){dec=q[1].length;ds=s.charAt(s.length-dec-1)}}
     var v=parseFloat(s.split(th||'\u0000').join('').replace(ds,'.'));return {pre:t.slice(0,m.index),post:t.slice(m.index+s.length),v:v,th:th,dec:dec,ds:ds}}
   function fmt(p,x){var s=x.toFixed(p.dec),i=s.split('.')[0],f=s.split('.')[1];if(p.th)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,p.th);return p.pre+i+(f?p.ds+f:'')+p.post}
-  function count(el){if(el.dataset.done)return;el.dataset.done=1;var p=parse(el.textContent);if(!p||R)return;var t0=performance.now(),D=1600;
-    (function f(t){var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,4);el.textContent=fmt(p,p.v*e);if(k<1)requestAnimationFrame(f)})(t0)}
+  function count(el){if(el.dataset.done)return;el.dataset.done=1;var p=parse(el.textContent);if(!p||R)return;var dl=(parseFloat(el.dataset.delay)||0)*1000,D=1600;el.textContent=fmt(p,0);
+    setTimeout(function(){var t0=performance.now();(function f(t){var k=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-k,4);el.textContent=fmt(p,p.v*e);if(k<1)requestAnimationFrame(f)})(t0)},dl)}
 
   /* reveals (one-way) */
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');io.unobserve(el);
@@ -914,6 +965,14 @@ function k(){var z=parseFloat(document.body.style.zoom)||1;lp.style.zoom=z!==1?1
   }
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
 
+  /* asset cards: photo and glass widget move at different depths under the pointer */
+  var cards=[].slice.call(document.querySelectorAll('.ac4'));
+  if(!R&&matchMedia('(hover:hover) and (pointer:fine)').matches)cards.forEach(function(c){
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.setProperty('--hx',(-x*14).toFixed(1)+'px');c.style.setProperty('--hy',(-y*14).toFixed(1)+'px');c.style.setProperty('--wx',(x*12).toFixed(1)+'px');c.style.setProperty('--wy',(y*12).toFixed(1)+'px')});
+    c.addEventListener('pointerleave',function(){['--hx','--hy','--wx','--wy'].forEach(function(k){c.style.removeProperty(k)})})});
+  function drift(){if(R)return;var vh=innerHeight;cards.forEach(function(c){var r=c.getBoundingClientRect(),zz=z(),t=r.top*zz,h=r.height*zz;if(t<vh&&t+h>0){var k=Math.max(-1,Math.min(1,(t+h/2-vh/2)/vh));c.style.setProperty('--py',(k*-14).toFixed(1)+'px')}})}
+  addEventListener('scroll',function(){requestAnimationFrame(drift)},{passive:true});drift();
   fit();addEventListener('resize',function(){fit();knob();frame()});
   knob();frame();
   requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('ld')})});
