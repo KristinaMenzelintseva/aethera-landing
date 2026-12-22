@@ -564,6 +564,12 @@ main{overflow-x:clip}
 .c4.tst .toast{opacity:1;translate:-50% 0}
 @media (max-width:1099px){.w2.open{height:auto}.toast{top:12px}}
 
+
+.js .nofx{opacity:1!important;transform:none!important}
+/* asset cards: their text uses the same word fill instead of separate fades */
+.js .ac4 :is(.lbl,.big,.mid,.bar .t,.rows p,.chk li,.pr,.cap){opacity:1!important;transform:none!important;clip-path:none!important}
+.js .ac4 .w3 .bt hr,.js .ac4 .chk hr{transition-delay:0s}
+
 /* ---------- check live website pill ---------- */
 .livepill{position:fixed;left:50%;bottom:24px;z-index:200;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;background:#202021;border-radius:1000px;color:#fff;box-shadow:0 12px 32px #0000008c;font:500 18px/24px "DM Sans",var(--pj);letter-spacing:-.7px;text-decoration:none;white-space:nowrap}
 .livepill i{width:32px;height:32px;border-radius:50%;background:#ffffff33;display:flex;align-items:center;justify-content:center}
@@ -1081,13 +1087,24 @@ function k(){var z=parseFloat(document.body.style.zoom)||1;lp.style.zoom=z!==1?1
   var REP='#assets .rv';
   document.querySelectorAll('.rv,.rx,.rs,.planw').forEach(function(el){if(!el.matches(REP))io.observe(el)});
   /* text on scroll: wrap each word so it can fill left to right (driven by the scroll loop below) */
-  if(!R){[].slice.call(document.querySelectorAll('.h2,.h2x,.h2c,.sub,.sb2')).forEach(function(h){var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){
+  /* one text animation for every block: all copy inside the page sections (not the hero, header,
+     footer, buttons, links or form fields) fills word by word; count-ups are retired for consistency */
+  var SKIP='button,a,label,input,textarea,.tk,.ctr,.fmsg,.livepill';
+  if(!R){[].slice.call(document.querySelectorAll('[data-count]')).forEach(function(e){if(!e.closest('.ctr'))e.removeAttribute('data-count')});
+    var TXT=[].slice.call(document.querySelectorAll('main section:not(.hero) :is(p,h2,h3,li)')).filter(function(e){return !e.closest(SKIP)&&/\S/.test(e.textContent)});
+    TXT.forEach(function(e){e.classList.add('tf-host')});
+    TXT=TXT.filter(function(e){return !e.parentNode.closest('.tf-host')});
+    TXT.forEach(function(h){var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){
       if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;
         if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}
         var x=document.createElement('span');x.className='wi';x.style.setProperty('--i',i++);x.textContent=w;f.appendChild(x)});
+        /* inside a flex/grid box loose words would become separate items: keep them in one inline run */
+        if(/flex|grid/.test(getComputedStyle(c.parentNode).display)){var g=document.createElement('span');g.className='wg';g.appendChild(f);f=g}
         c.parentNode.replaceChild(f,c)}
-      else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(h);
-    h.classList.add('tf');h.style.setProperty('--n',i)})}
+      else if(c.nodeType===1&&c.tagName!=='BR'&&!c.matches(SKIP))walk(c)})})(h);
+    h.classList.add('tf');h.style.setProperty('--n',i)});
+    /* text containers no longer fade/slide on their own: the word fill is their only entrance */
+    [].slice.call(document.querySelectorAll('.rv,.rx,.rs')).forEach(function(e){if(!e.querySelector('img,svg,.card-g,.mc,.rm,.qa')&&e.querySelector('.tf')||e.classList.contains('tf'))e.classList.add('nofx')})}
   /* Asset Architecture plays its reveal every time it comes into view.
      It resets only once it is fully off screen, so nothing disappears while visible. */
   var rio=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target;
@@ -1112,7 +1129,7 @@ function k(){var z=parseFloat(document.body.style.zoom)||1;lp.style.zoom=z!==1?1
     /* 1 — appraisal scan */
     var c1=document.querySelector('.c1'),w1=c1.querySelector('.w1'),b1=[].slice.call(w1.querySelectorAll('.bar'));
     w1.appendChild(el('div','scan'));w1.appendChild(el('p','vchip','<i></i>Validated'));
-    b1.forEach(function(b){var sp=b.querySelector('.t span:last-child');sp.parentNode.insertBefore(el('span','ok',CK),sp)});
+    b1.forEach(function(b){var sp=b.querySelector('.t > span:last-child');sp.parentNode.insertBefore(el('span','ok',CK),sp)});
     function r1(){w1.classList.remove('run','done');b1.forEach(function(b){b.classList.remove('v')})}
     story(c1,8200,[[0,function(){r1();void w1.offsetWidth;w1.classList.add('run')}],
       [1350,function(){b1[0].classList.add('v')}],[1750,function(){b1[1].classList.add('v')}],[2150,function(){b1[2].classList.add('v')}],
