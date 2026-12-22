@@ -23,6 +23,7 @@ button,input{font:inherit;color:inherit;background:none;border:0;outline:0}
 button{cursor:pointer}
 img{display:block;max-width:none}
 ul{list-style:none}
+main{overflow-x:clip}
 :focus-visible{outline:2px solid #c9b994;outline-offset:3px;border-radius:6px}
 .W{width:1440px;margin:0 auto;position:relative}
 .it{font-family:'Ed',Georgia,serif;font-style:italic;font-weight:400;font-size:1.08em;letter-spacing:-.01em;line-height:1}
@@ -340,13 +341,11 @@ ul{list-style:none}
 .js .rx.in{opacity:1;transform:none}
 .js .rs{opacity:0;transform:scale(.94);transition:opacity 1s var(--ease),transform 1.3s var(--ease);transition-delay:var(--d,0s)}
 .js .rs.in{opacity:1;transform:none}
-.ac4 .ph img{translate:var(--hx,0px) calc(var(--py,0px) + var(--hy,0px));transform:scale(1.1)}
+.ac4 .ph img{translate:var(--hx,0px) calc(var(--py,0px) + var(--hy,0px));transform:scale(calc(1.34 - .24*var(--p,1)));transition:translate .9s cubic-bezier(.2,.7,.2,1)}
 .ac4 .card-g{translate:var(--wx,0px) var(--wy,0px)}
 /* asset cards: the card opens like a window, then its widget assembles step by step */
-.js .ac4.rv{opacity:1;transform:translateY(70px);clip-path:inset(16% 8% 0 8% round 20px);transition:transform 1.3s var(--ease),clip-path 1.3s var(--ease);transition-delay:var(--d,0s)}
-.js .ac4.rv.in{transform:none;clip-path:inset(0 0 0 0 round 20px)}
-.js .ac4 .ph img{transform:scale(1.32);transition:transform 2.4s var(--ease) var(--d,0s),translate .9s cubic-bezier(.2,.7,.2,1)}
-.js .ac4.in .ph img{transform:scale(1.1)}
+/* asset cards are driven by scroll progress (--p, 0 → 1) */
+.js .ac4.rv{opacity:1;transform:none;transition:none}
 .js .ac4 .card-g{opacity:0;transform:translateY(40px) scale(.95);transition:opacity .9s var(--ease) calc(var(--d,0s) + .35s),transform 1.2s var(--ease) calc(var(--d,0s) + .35s),translate .9s cubic-bezier(.2,.7,.2,1)}
 .js .ac4.in .card-g{opacity:1;transform:none}
 .js .ac4 .cap{clip-path:inset(0 0 100% 0);transform:translateY(26px);transition:clip-path 1.1s var(--ease) calc(var(--d,0s) + .7s),transform 1.2s var(--ease) calc(var(--d,0s) + .7s)}
@@ -407,6 +406,52 @@ ul{list-style:none}
 .js .ld .h1 .w{opacity:1;transform:none}
 .js .hdr{opacity:0;translate:0 -20px;transition:transform .55s var(--ease),background-color .4s,opacity .8s .2s,translate 1s var(--ease) .2s}
 .js .ld .hdr{opacity:1;translate:0 0}
+
+
+/* ================= scroll-driven motion =================
+   JS writes --p (0 → 1 while an element travels into view) and --q (hero exit, 0 → 1).
+   Everything is reversible and clamps at 1, so nothing stays hidden. */
+[data-s]{--p:1}
+.hero{--q:0;clip-path:inset(0 calc(var(--q)*24px) 0 calc(var(--q)*24px) round 0 0 calc(var(--q)*40px) calc(var(--q)*40px))}
+.hc{transform:translateY(calc(var(--q)*150px)) scale(calc(1 - var(--q)*.1))}
+.awards{transform:translateY(calc(var(--q)*70px))}
+.hdr-hint{display:none}
+/* assets */
+.assets .hd{scale:calc(1.18 - .18*var(--p));translate:0 calc((1 - var(--p))*40px)}
+.ac4{clip-path:inset(calc((1 - var(--p))*14%) calc((1 - var(--p))*7%) 0 calc((1 - var(--p))*7%) round 20px);translate:calc((1 - var(--p))*var(--dx,0px)) calc((1 - var(--p))*110px);rotate:calc((1 - var(--p))*var(--dr,0deg));scale:calc(.9 + .1*var(--p))}
+.c1,.c3{--dx:-90px;--dr:-3deg}
+.c2,.c4{--dx:90px;--dr:3deg}
+/* layout: the beige band widens to full bleed */
+.layout{clip-path:inset(0 calc((1 - var(--p))*7%) round calc((1 - var(--p))*48px))}
+.layout .rc{translate:0 calc((1 - var(--p))*140px);rotate:calc((1 - var(--p))*2.5deg)}
+.layout .lft{translate:0 calc((1 - var(--p))*60px)}
+.plan{rotate:calc((1 - var(--p))*-4deg)}
+/* capital */
+.lst [data-s]{translate:calc((1 - var(--p))*120px) 0}
+/* materials: house grows into place, cards fly in one after another */
+.mat .hs img{scale:calc(.78 + .22*var(--p));transform-origin:55% 20%}
+.mat .tx{translate:0 calc((1 - var(--p))*-60px)}
+.mc{translate:calc((1 - var(--p))*220px) 0;rotate:calc((1 - var(--p))*5deg)}
+/* ecosystem */
+.eph{rotate:calc((1 - var(--p))*-4deg);translate:0 calc((1 - var(--p))*90px);clip-path:inset(calc((1 - var(--p))*10%) round 20px)}
+.w5{translate:calc(var(--wx,0px) + (1 - var(--p))*-40px) calc(var(--wy,0px) + (1 - var(--p))*-80px)}
+.bul li{translate:calc((1 - var(--p))*60px) 0}
+/* reserve: photo panel opens up, content settles */
+.res{clip-path:inset(0 calc((1 - var(--p))*6%) round calc((1 - var(--p))*56px))}
+.res .bg img{scale:calc(1.3 - .3*var(--p))}
+.res .ct{scale:calc(.88 + .12*var(--p));translate:0 calc((1 - var(--p))*80px)}
+/* faq */
+.qa[data-s]{translate:0 calc((1 - var(--p))*50px)}
+/* contact: rock rises from the ground */
+.cta .b2 img{translate:0 calc((1 - var(--p))*160px)}
+.cta .ct{scale:calc(.9 + .1*var(--p))}
+@media (max-width:1099px){
+  .c1,.c2,.c3,.c4{--dx:0px;--dr:0deg}
+  .mc{translate:calc((1 - var(--p))*80px) 0}
+  .layout,.res{clip-path:inset(0 calc((1 - var(--p))*4%) round calc((1 - var(--p))*28px))}
+  .lst [data-s]{translate:calc((1 - var(--p))*50px) 0}
+}
+@media (prefers-reduced-motion:reduce){[data-s],.hero{--p:1!important;--q:0!important}}
 
 /* ---------- check live website pill ---------- */
 .livepill{position:fixed;left:50%;bottom:24px;z-index:200;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;background:#202021;border-radius:1000px;color:#fff;box-shadow:0 12px 32px #0000008c;font:500 18px/24px "DM Sans",var(--pj);letter-spacing:-.7px;text-decoration:none;white-space:nowrap}
@@ -588,12 +633,12 @@ ul{list-style:none}
 
 <!-- ========== ASSET ARCHITECTURE ========== -->
 <section class="W assets" id="assets">
-  <div class="hd rv">
+  <div class="hd rv" data-s data-a="1" data-b=".55">
     <h2 class="h2"><span class="ml"><span>Asset Architecture:</span></span><br><span class="ml"><span class="it">Building Sustainable Equity</span></span></h2>
     <p class="sub">Future-proof your capital at a glance</p>
   </div>
   <div class="grid">
-    <article class="ac4 c1 rv">
+    <article class="ac4 c1 rv" data-s data-a="1.08" data-b=".42">
       <div class="ph"><img src="a/aa_c1.webp" alt="" loading="lazy"></div>
       <div class="card-g w1">
         <div>
@@ -609,7 +654,7 @@ ul{list-style:none}
       <p class="cap">Our systems validate each material to ensure the capital sustainability of the facility</p>
     </article>
 
-    <article class="ac4 c2 rv" style="--d:.12s">
+    <article class="ac4 c2 rv" data-s data-a="1.08" data-b=".42" style="--d:.12s">
       <div class="ph"><img src="a/aa_c2.webp" alt="A family having breakfast by a window" loading="lazy"></div>
       <div class="card-g w2">
         <div class="v"><p class="lbl">Equity Appreciation (Year 1)</p><p class="mid" data-count data-delay=".65">+$98,450.00</p></div>
@@ -618,7 +663,7 @@ ul{list-style:none}
       <p class="cap">Your capital is protected<br>by a 10-year structural guarantee</p>
     </article>
 
-    <article class="ac4 c3 rv">
+    <article class="ac4 c3 rv" data-s data-a="1.08" data-b=".42">
       <div class="ph"><img src="a/aa_c3.webp" alt="" loading="lazy"><img class="sl" src="a/aa_c3b.webp" alt="" loading="lazy"></div>
       <div class="card-g w3" id="w3">
         <div class="tp">
@@ -651,7 +696,7 @@ ul{list-style:none}
       </div>
     </article>
 
-    <article class="ac4 c4 rv" style="--d:.12s">
+    <article class="ac4 c4 rv" data-s data-a="1.08" data-b=".42" style="--d:.12s">
       <div class="ph"><img src="a/aa_c4.webp" alt="" loading="lazy"><img class="hl" src="a/aa_c4b.webp" alt="" loading="lazy"><img class="ex" src="a/aa_c4c.webp" alt="" loading="lazy"></div>
       <div class="card-g w4">
         <div>
@@ -673,7 +718,7 @@ ul{list-style:none}
 </section>
 
 <!-- ========== LAYOUT ========== -->
-<section class="layout" id="layout">
+<section class="layout" id="layout" data-s data-a="1" data-b=".15">
   <div class="W row" style="width:auto;max-width:1200px">
     <div class="lft">
       <div class="hd rv">
@@ -730,15 +775,15 @@ ul{list-style:none}
     </div>
   </div>
   <div class="lst">
-    <div class="rv"><div class="st"><p>Total volume of attracted capital</p><p data-count>$42M+</p><p>Total capital invested</p></div></div>
-    <div class="rv"><div class="st"><p>Active global investors and unit owners</p><p data-count>380+</p><p>Global private owners</p></div></div>
-    <div class="rv"><div class="st"><p>Average annual net rental yield (ROI)</p><p data-count>12.4%</p><p>Annual yield paid out</p></div></div>
-    <div class="rv"><div class="st"><p>Clients acquiring secondary or multiple units</p><p data-count>36%</p><p>Repeat investors rate</p></div></div>
+    <div class="rv" data-s data-a="1" data-b=".5"><div class="st"><p>Total volume of attracted capital</p><p data-count>$42M+</p><p>Total capital invested</p></div></div>
+    <div class="rv" data-s data-a="1" data-b=".5"><div class="st"><p>Active global investors and unit owners</p><p data-count>380+</p><p>Global private owners</p></div></div>
+    <div class="rv" data-s data-a="1" data-b=".5"><div class="st"><p>Average annual net rental yield (ROI)</p><p data-count>12.4%</p><p>Annual yield paid out</p></div></div>
+    <div class="rv" data-s data-a="1" data-b=".5"><div class="st"><p>Clients acquiring secondary or multiple units</p><p data-count>36%</p><p>Repeat investors rate</p></div></div>
   </div>
 </section>
 
 <!-- ========== MATERIALS ========== -->
-<section class="mat" id="materials">
+<section class="mat" id="materials" data-s data-a="1" data-b=".05">
   <div class="hs" id="hs"><img src="a/house.webp" alt="Three-storey Aethera modular house with a timber pergola" loading="lazy"><img class="bl" src="a/house.webp" alt="" loading="lazy"></div>
   <div class="W" style="height:100%">
     <div class="tx rv">
@@ -746,15 +791,15 @@ ul{list-style:none}
       <p class="sub">Engineered for zero-maintenance longevity, architectural warmth, and thermal efficiency.</p>
     </div>
     <div class="mcs">
-      <div class="mc rx">
+      <div class="mc rx" data-s data-a="1" data-b=".45">
         <div class="tx2"><h3>Matte Anthracite Steel</h3><p class="d">Heavy-duty, zinc-coated metal. Engineered for extreme weather-resistance and zero-maintenance durability.</p><div class="tags"><span>Shield</span><span>Weatherproof</span></div></div>
         <div class="th"><img src="a/mat1.webp" alt="Anthracite steel sample" loading="lazy"></div>
       </div>
-      <div class="mc rx" style="--d:.12s">
+      <div class="mc rx" style="--d:.12s" data-s data-a="1.05" data-b=".4">
         <div class="tx2"><h3>Solid Oak Timber</h3><p class="d">Sustainably sourced oak. Offers exceptional natural insulation and a timeless organic aesthetic.</p><div class="tags"><span>Solid</span><span>Insulating</span><span>Sustainable</span></div></div>
         <div class="th"><img src="a/mat2.webp" alt="Oak timber grain" loading="lazy"></div>
       </div>
-      <div class="mc rx" style="--d:.24s">
+      <div class="mc rx" style="--d:.24s" data-s data-a="1.1" data-b=".35">
         <div class="tx2"><h3>Stabilized Earth Blocks</h3><p class="d">High-density compressed blocks. Delivers high thermal mass and a raw desert texture.</p><div class="tags"><span>Thermal-mass</span><span>Local-source</span></div></div>
         <div class="th"><img src="a/mat3.webp" alt="Stabilized earth blocks" loading="lazy"></div>
       </div>
@@ -764,7 +809,7 @@ ul{list-style:none}
 
 <!-- ========== ECOSYSTEM ========== -->
 <section class="W eco" id="ecosystem">
-  <div class="eph rs">
+  <div class="eph rs" data-s data-a="1" data-b=".3">
     <img id="ephi" src="a/eco2.webp" alt="Aethera hub device on a bedside table" loading="lazy">
     <div class="card-g w5">
       <div class="v"><p class="lbl">Ecosysytem Saving (Year 1)</p><p class="mid" data-count>+$14,250.00</p></div>
@@ -774,12 +819,12 @@ ul{list-style:none}
   <div class="er">
     <h2 class="h2 rv">Ecosystem digital twin.<br><span class="it">Predicted living</span></h2>
     <ul class="bul rv">
-      <li style="transition-delay:.1s">Ecosystem digital twin of your structure</li>
-      <li style="transition-delay:.18s">Real-time off-grid telemetry dashboard</li>
-      <li style="transition-delay:.26s">Predicted climate &amp; resource optimization</li>
-      <li style="transition-delay:.34s">24/7 technical log dispatch &amp; analysis</li>
-      <li style="transition-delay:.42s">Carbon footprint &amp; sustainability monitoring</li>
-      <li style="transition-delay:.5s">Integrated concierge &amp; service interface</li>
+      <li style="transition-delay:.1s" data-s data-a="1" data-b="0.62">Ecosystem digital twin of your structure</li>
+      <li style="transition-delay:.18s" data-s data-a="1" data-b="0.58">Real-time off-grid telemetry dashboard</li>
+      <li style="transition-delay:.26s" data-s data-a="1" data-b="0.54">Predicted climate &amp; resource optimization</li>
+      <li style="transition-delay:.34s" data-s data-a="1" data-b="0.5">24/7 technical log dispatch &amp; analysis</li>
+      <li style="transition-delay:.42s" data-s data-a="1" data-b="0.46">Carbon footprint &amp; sustainability monitoring</li>
+      <li style="transition-delay:.5s" data-s data-a="1" data-b="0.42">Integrated concierge &amp; service interface</li>
     </ul>
     <p class="pz rv"><b data-count>$560</b>/year billed annually</p>
     <a class="sb rv" href="#contact">Subscribe to Ecosystem</a>
@@ -787,7 +832,7 @@ ul{list-style:none}
 </section>
 
 <!-- ========== RESERVE ========== -->
-<section class="res" id="reserve">
+<section class="res" id="reserve" data-s data-a="1" data-b=".2">
   <div class="bg" id="rbg"><img src="a/cta_bg.webp" alt="A family in a living room with large windows" loading="lazy"></div>
   <div class="ct">
     <div class="hd">
@@ -817,17 +862,17 @@ ul{list-style:none}
     </div>
   </div>
   <div class="lst rv" id="faql">
-    <div class="qa open"><button aria-expanded="true"><span>Can I modify the architectural layout of Apartment 2B, or is it fully fixed?</span><img src="a/faq_dn.svg" alt=""></button><div class="ans"><div><p>The structural steel framework and panoramic glass perimeter are fixed to guarantee zero-maintenance durability. However, using our configurator, you can fully customize the internal zoning, select alternative premium wood finishes, or expand the outdoor terrace modules.</p></div></div></div>
-    <div class="qa"><button aria-expanded="false"><span>Does the "Complete Version" include interior minimalist furniture?</span><img src="a/faq_dn.svg" alt=""></button><div class="ans"><div><p>Yes. The Complete Version ships with built-in oak joinery, the kitchen block, bathroom fittings and a curated set of loose furniture for the living room and master bedroom. The To Configure option delivers the finished shell only.</p></div></div></div>
-    <div class="qa"><button aria-expanded="false"><span>How autonomous is the property in extreme weather conditions?</span><img src="a/faq_dn.svg" alt=""></button><div class="ans"><div><p>Each unit combines a solar array, battery storage and water recovery with high thermal-mass earth walls, so it can run off-grid for up to 10 days while keeping a stable indoor climate.</p></div></div></div>
-    <div class="qa"><button aria-expanded="false"><span>Is international transport and final site assembly included in the price?</span><img src="a/faq_dn.svg" alt=""></button><div class="ans"><div><p>Transport is quoted separately for each destination. Final site assembly by our certified crew is included in every Complete Version contract.</p></div></div></div>
-    <div class="qa"><button aria-expanded="false"><span>What are the exact contractual deadlines for manufacturing and delivery?</span><img src="a/faq_dn.svg" alt=""></button><div class="ans"><div><p>Manufacturing takes 14 weeks from signed specification. Delivery and assembly follow within 4 weeks, and both dates are fixed in the contract.</p></div></div></div>
-    <div class="qa"><button aria-expanded="false"><span>Is the site installation included in the starting price of $142,700?</span><img src="a/faq_dn.svg" alt=""></button><div class="ans"><div><p>No. The starting price covers the unit itself. Foundations, utility connections and installation are estimated after a site survey.</p></div></div></div>
+    <div class="qa open" data-s data-a="1" data-b=".6"><button aria-expanded="true"><span>Can I modify the architectural layout of Apartment 2B, or is it fully fixed?</span><img src="a/faq_dn.svg" alt=""></button><div class="ans"><div><p>The structural steel framework and panoramic glass perimeter are fixed to guarantee zero-maintenance durability. However, using our configurator, you can fully customize the internal zoning, select alternative premium wood finishes, or expand the outdoor terrace modules.</p></div></div></div>
+    <div class="qa" data-s data-a="1" data-b=".6"><button aria-expanded="false"><span>Does the "Complete Version" include interior minimalist furniture?</span><img src="a/faq_dn.svg" alt=""></button><div class="ans"><div><p>Yes. The Complete Version ships with built-in oak joinery, the kitchen block, bathroom fittings and a curated set of loose furniture for the living room and master bedroom. The To Configure option delivers the finished shell only.</p></div></div></div>
+    <div class="qa" data-s data-a="1" data-b=".6"><button aria-expanded="false"><span>How autonomous is the property in extreme weather conditions?</span><img src="a/faq_dn.svg" alt=""></button><div class="ans"><div><p>Each unit combines a solar array, battery storage and water recovery with high thermal-mass earth walls, so it can run off-grid for up to 10 days while keeping a stable indoor climate.</p></div></div></div>
+    <div class="qa" data-s data-a="1" data-b=".6"><button aria-expanded="false"><span>Is international transport and final site assembly included in the price?</span><img src="a/faq_dn.svg" alt=""></button><div class="ans"><div><p>Transport is quoted separately for each destination. Final site assembly by our certified crew is included in every Complete Version contract.</p></div></div></div>
+    <div class="qa" data-s data-a="1" data-b=".6"><button aria-expanded="false"><span>What are the exact contractual deadlines for manufacturing and delivery?</span><img src="a/faq_dn.svg" alt=""></button><div class="ans"><div><p>Manufacturing takes 14 weeks from signed specification. Delivery and assembly follow within 4 weeks, and both dates are fixed in the contract.</p></div></div></div>
+    <div class="qa" data-s data-a="1" data-b=".6"><button aria-expanded="false"><span>Is the site installation included in the starting price of $142,700?</span><img src="a/faq_dn.svg" alt=""></button><div class="ans"><div><p>No. The starting price covers the unit itself. Foundations, utility connections and installation are estimated after a site survey.</p></div></div></div>
   </div>
 </section>
 
 <!-- ========== CONTACT ========== -->
-<section class="cta" id="contact">
+<section class="cta" id="contact" data-s data-a="1" data-b=".1">
   <div class="b1"><img src="a/cta2_bg.webp" alt="" loading="lazy"></div>
   <div class="b2" id="rock"><img src="a/rock.webp" alt="Desert rock formation at dusk" loading="lazy"></div>
   <div class="ct">
@@ -971,6 +1016,13 @@ function k(){var z=parseFloat(document.body.style.zoom)||1;lp.style.zoom=z!==1?1
     c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
       c.style.setProperty('--hx',(-x*14).toFixed(1)+'px');c.style.setProperty('--hy',(-y*14).toFixed(1)+'px');c.style.setProperty('--wx',(x*12).toFixed(1)+'px');c.style.setProperty('--wy',(y*12).toFixed(1)+'px')});
     c.addEventListener('pointerleave',function(){['--hx','--hy','--wx','--wy'].forEach(function(k){c.style.removeProperty(k)})})});
+  /* scroll progress: --p goes 0 → 1 while an element's top moves from a·vh to b·vh */
+  var SC=[].slice.call(document.querySelectorAll('[data-s]')),hero=document.querySelector('.hero');
+  function prog(){var vh=innerHeight,zz=z();
+    hero.style.setProperty('--q',R?0:Math.min(1,scrollY/(hero.offsetHeight*zz)).toFixed(4));
+    SC.forEach(function(el){if(R){el.style.setProperty('--p',1);return}var t=el.getBoundingClientRect().top*zz,a=+(el.dataset.a||1),b=+(el.dataset.b||.4);
+      var p=Math.max(0,Math.min(1,(a*vh-t)/((a-b)*vh)));p=1-Math.pow(1-p,2);el.style.setProperty('--p',p.toFixed(4))})}
+  addEventListener('scroll',function(){requestAnimationFrame(prog)},{passive:true});prog();addEventListener('resize',prog);
   function drift(){if(R)return;var vh=innerHeight;cards.forEach(function(c){var r=c.getBoundingClientRect(),zz=z(),t=r.top*zz,h=r.height*zz;if(t<vh&&t+h>0){var k=Math.max(-1,Math.min(1,(t+h/2-vh/2)/vh));c.style.setProperty('--py',(k*-14).toFixed(1)+'px')}})}
   addEventListener('scroll',function(){requestAnimationFrame(drift)},{passive:true});drift();
   fit();addEventListener('resize',function(){fit();knob();frame()});
