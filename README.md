@@ -7,3 +7,5 @@ Static landing page for **Aethera**, a fictional modular-architecture brand, bui
 - No build step: open `index.html` or serve the folder.
 
 Concept design. Aethera is a fictional brand; awards, prices and figures are illustrative.
+
+The 3D room viewer uses [three.js](https://threejs.org) (MIT, see `a/3d/LICENSE-three.txt`); the rooms are simple procedural models, not real interiors.

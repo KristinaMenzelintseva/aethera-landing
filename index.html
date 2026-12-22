@@ -481,6 +481,47 @@ main{overflow-x:clip}
 .ac4 .cap{translate:0 calc((1 - var(--p))*60px)}
 @media (max-width:1099px){.ac4 .card-g[data-s]{rotate:0deg}}
 
+
+/* ---------- plan: clickable rooms ---------- */
+.plan .rz{left:0;top:0;width:508px;height:400px;overflow:visible;mix-blend-mode:multiply}
+.plan .hz{cursor:pointer;outline:none}
+.plan .hz polygon{fill:#dbd2c3;fill-opacity:0;stroke:#9a7a5c;stroke-opacity:0;stroke-width:1.5;mix-blend-mode:multiply;transition:fill-opacity .5s var(--ease),stroke-opacity .5s}
+.plan .hz:hover polygon,.plan .hz:focus-visible polygon{fill-opacity:.45;stroke-opacity:.5}
+.plan .hz.on polygon{fill-opacity:1;stroke-opacity:1}
+.plan .hz text{font:600 11px var(--in);letter-spacing:.02em;fill:#5b4634;text-anchor:middle;opacity:0;transition:opacity .4s}
+.plan .hz:hover text,.plan .hz.on text,.plan .hz:focus-visible text{opacity:1}
+.planw{position:relative}
+.tchip{position:absolute;right:0;bottom:-46px;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;font:600 13px/1 var(--in);color:#090909;background:#fff;box-shadow:0 6px 20px #0000000f;border:1px solid #0000000f;transition:background .3s,color .3s}
+.tchip i{width:8px;height:8px;border-radius:50%;background:#9a7a5c}
+.tchip.on{background:#090909;color:#fff}.tchip.on i{background:#fff}
+.cfg{cursor:pointer}
+.plan .fz,.plan .pim{pointer-events:none}
+@media (max-width:1099px){.planw{margin-bottom:46px}}
+
+/* ---------- Asset Architecture: always-on ambient motion ---------- */
+@keyframes kb{from{scale:1}to{scale:1.08}}
+@keyframes beam{0%,100%{opacity:.7;scale:1}50%{opacity:1;scale:1.12 1.05}}
+@keyframes ember{0%{opacity:.85;scale:1}35%{opacity:1;scale:1.03}65%{opacity:.7;scale:1.06}100%{opacity:.9;scale:1.02}}
+@keyframes sheen{0%{translate:-120% 0}55%,100%{translate:120% 0}}
+@keyframes sway{0%,100%{rotate:-2.5deg}50%{rotate:3deg}}
+@keyframes nudge{0%,72%,100%{translate:0 0}80%{translate:4px 0}88%{translate:-1px 0}}
+.ac4 .ph img{animation:kb 16s ease-in-out infinite alternate;transform-origin:50% 60%}
+.c2 .ph img{animation-duration:19s}.c3 .ph img{animation-duration:21s}.c4 .ph img{animation-duration:18s}
+.c3 .ph .sl{animation:beam 7s ease-in-out infinite;transform-origin:70% 0}
+.c4 .ph .hl{animation:ember 5.3s ease-in-out infinite;transform-origin:50% 100%}
+.c4 .ph .ex{animation:ember 7.1s ease-in-out infinite reverse;transform-origin:50% 100%}
+.ac4 .bar .fl::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 30%,#ffffff80 50%,#fff0 70%);animation:sheen 3.8s ease-in-out infinite}
+.ac4 .bar:nth-child(2) .fl::after{animation-delay:.5s}.ac4 .bar:nth-child(3) .fl::after{animation-delay:1s}
+.chart .swy{position:absolute;inset:0;transform-origin:165px 181px;animation:sway 5.5s ease-in-out infinite}
+.ac4 .gbtn .sq img{animation:nudge 3.2s ease-in-out infinite}
+.ac4 .chk li{transition:padding .5s var(--ease),opacity .5s}
+.ac4 .chk.cy li{opacity:.6}
+.ac4 .chk.cy li.on{opacity:1;padding-left:6px}
+.ac4 .chk li img{transition:rotate .8s var(--ease),scale .5s var(--ease)}
+.ac4 .chk li.on img{scale:1.25}
+.ac4:not(.in) *,.ac4:not(.in) *::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ac4 *,.ac4 *::after{animation:none!important}}
+
 /* ---------- check live website pill ---------- */
 .livepill{position:fixed;left:50%;bottom:24px;z-index:200;translate:-50% 0;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;background:#202021;border-radius:1000px;color:#fff;box-shadow:0 12px 32px #0000008c;font:500 18px/24px "DM Sans",var(--pj);letter-spacing:-.7px;text-decoration:none;white-space:nowrap}
 .livepill i{width:32px;height:32px;border-radius:50%;background:#ffffff33;display:flex;align-items:center;justify-content:center}
@@ -714,10 +755,10 @@ main{overflow-x:clip}
           <p class="tk" style="left:154px;top:0;transition-delay:0.66s">10%</p>
           <p class="tk" style="left:329.71px;top:168.68px;transition-delay:1.02s">20%</p>
           <div class="ctr"><b data-count data-delay=".3">12.4%</b><span>Avg. annual IRR</span></div>
-          <div class="nd">
+          <div class="nd"><div class="swy">
             <div class="ndl"><div><div><img src="a/g_needle.svg" alt=""></div></div></div>
             <div class="pl"><div><div><img src="a/g_poly.svg" alt=""></div></div></div>
-          </div>
+          </div></div>
           <div class="e19"><div><img src="a/g_e19.svg" alt=""></div></div>
           <div class="e20"><div><img src="a/g_e20.svg" alt=""></div></div>
         </div>
@@ -763,7 +804,11 @@ main{overflow-x:clip}
       <div class="planw rv" style="--d:.2s" id="planw">
         <div class="plan" id="plan">
           <div class="pim"><img src="a/plan.webp" alt="Floor plan of Apartment 2B" loading="lazy"></div>
-          <div class="z zone"><div><img src="a/plan_v5.svg" alt=""></div></div>
+          <svg class="z zone rz" viewBox="0 0 508 400" width="508" height="400" aria-label="Select a room">
+            <g class="hz" data-i="0" tabindex="0" role="button" aria-label="Living room"><polygon points="4,59 15,59 15,55 25,55 25,23 220,23 220,159 143,159 143,208 78,208 78,216 4,216"/><text x="112" y="196">Living room</text></g>
+            <g class="hz" data-i="1" tabindex="0" role="button" aria-label="Kitchen"><polygon points="223,11 464,11 464,134 363,134 363,165 223,165"/><text x="292" y="150">Kitchen</text></g>
+            <g class="hz" data-i="2" tabindex="0" role="button" aria-label="Master bedroom"><polygon points="4,219 78,219 78,211 223,211 315,211 315,388 4,388"/><text x="160" y="374">Master bedroom</text></g>
+          </svg>
           <div class="z fz" style="left:40.11px;top:168.26px;width:23.2px;height:24.08px"><img src="a/plan_u0.svg" alt=""></div>
           <div class="z fz" style="left:81px;top:26px;width:119px;height:50px"><img src="a/plan_u1.svg" alt=""></div>
           <div class="z fz o" style="left:112px;top:99px;width:58px;height:29px;border-radius:14.5px"></div>
@@ -771,6 +816,7 @@ main{overflow-x:clip}
           <div class="z fz" style="left:35px;top:132.5px;width:34.5px;height:68.5px"><div style="position:absolute;inset:-.73% -1.45%"><img src="a/plan_v11.svg" alt=""></div></div>
           <div class="z fz" style="left:69.04px;top:137.85px;width:37.12px;height:41.81px"><img src="a/plan_u2.svg" alt=""></div>
         </div>
+        <button class="tchip" type="button" data-i="3"><i></i>Roof terrace</button>
       </div>
     </div>
     <div class="rc rs" style="--d:.15s">
@@ -786,7 +832,7 @@ main{overflow-x:clip}
           <div class="rm"><img src="a/r18.webp" alt="Kitchen and dining space" loading="lazy"></div>
           <div class="rm"><img src="a/r19.webp" alt="Master bedroom" loading="lazy"></div>
           <div class="rm"><img src="a/r22.webp" alt="Roof terrace with olive trees" loading="lazy"></div>
-          <a class="cfg" href="#reserve"><span class="btn-w">Configure in 3D</span><img src="a/ar.svg" alt="" width="32" height="32"></a>
+          <button class="cfg" type="button" id="cfg3d" aria-label="Open the 3D model of this room"><span class="btn-w">Configure in 3D</span><img src="a/ar.svg" alt="" width="32" height="32"></button>
         </div>
       </div>
     </div>
@@ -999,11 +1045,30 @@ function k(){var z=parseFloat(document.body.style.zoom)||1;lp.style.zoom=z!==1?1
     else if(!e.isIntersecting){el.classList.remove('in');el.querySelectorAll('[data-count]').forEach(function(c){c.dataset.run=(+c.dataset.run||0)+1;if(c.dataset.orig)c.textContent=c.dataset.orig});bars()}})},{threshold:[0,.15]});
   document.querySelectorAll(REP).forEach(function(el){rio.observe(el)});
 
+  /* Asset Architecture: always-on details */
+  (function(){if(R)return;var c4=document.querySelector('.c4'),lis=[].slice.call(c4.querySelectorAll('.chk li')),ul=c4.querySelector('.chk'),k=0,since=0;
+    var c2=document.querySelector('.c2'),mv=c2.querySelector('.mid'),base=98450,live=base,t2=0;
+    setInterval(function(){
+      if(c4.classList.contains('in')){if(++since>2){ul.classList.add('cy');lis.forEach(function(l,j){l.classList.toggle('on',j===k)});k=(k+1)%lis.length}}
+      else{since=0;k=0;ul.classList.remove('cy');lis.forEach(function(l){l.classList.remove('on')})}
+      if(c2.classList.contains('in')){if(++t2>2){live+=.4+Math.random()*2.6;mv.textContent='+$'+live.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')}}
+      else{t2=0;live=base}
+    },1400)})();
+
   /* rooms */
   var tabs=[].slice.call(document.querySelectorAll('#tabs button')),rms=[].slice.call(stk.querySelectorAll('.rm')),cur=0;
   var ORDER=[[2,0,3,1],[3,1,0,2],[0,2,1,3],[1,3,2,0]]; /* [top, center, bottom, hidden] for each tab */
   function setRoom(i){cur=i;tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1});
-    var o=ORDER[i];rms.forEach(function(r){r.className='rm'});o.forEach(function(ri,pos){rms[ri].classList.add('p'+pos)})}
+    var o=ORDER[i];rms.forEach(function(r){r.className='rm'});o.forEach(function(ri,pos){rms[ri].classList.add('p'+pos)});
+    hzs.forEach(function(h){h.classList.toggle('on',+h.dataset.i===i);h.setAttribute('aria-pressed',+h.dataset.i===i)})}
+  /* rooms on the plan switch the photos too */
+  var hzs=[].slice.call(document.querySelectorAll('#plan .hz, .tchip'));
+  hzs.forEach(function(h){h.addEventListener('click',function(){setRoom(+h.dataset.i)});h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setRoom(+h.dataset.i)}})});
+  /* the cube opens a 3D model of the current room */
+  var v3=null;
+  document.getElementById('cfg3d').addEventListener('click',function(){var btn=this;btn.style.opacity=.6;
+    (v3?Promise.resolve(v3):import('./a/3d/room3d.js')).then(function(m){v3=m;btn.style.opacity='';if(lenis)lenis.stop();
+      m.open(cur,{onChange:function(i){setRoom(i)},onClose:function(){if(lenis)lenis.start();btn.focus({preventScroll:true})}})}).catch(function(){btn.style.opacity=''})});
   tabs.forEach(function(t,i){t.addEventListener('click',function(){setRoom(i)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){e.preventDefault();var j=(i+n+4)%4;setRoom(j);tabs[j].focus()}})});
   setRoom(0);
 
