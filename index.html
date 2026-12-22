@@ -397,13 +397,21 @@ main{overflow-x:clip}
 .js .in .chk li:nth-of-type(1){transition-delay:.65s}.js .in .chk li:nth-of-type(2){transition-delay:.8s}.js .in .chk li:nth-of-type(3){transition-delay:.95s}.js .in .chk li:nth-of-type(4){transition-delay:1.1s}
 .js .bul li{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .8s var(--ease)}
 .js .bul.in li{opacity:1;transform:none}
-/* hero intro */
-.js .hero .bg img{transform:scale(1.12);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
-.js .ld .hero .bg img{transform:none}
+/* hero intro: the photo opens like a window and settles, the title is written in word by word,
+   the laurels grow up from their stems */
+.js .hero .bg img{transform:scale(1.28);clip-path:inset(16% 26% 22% 26% round 36px);transition:transform 2.8s cubic-bezier(.2,.7,.2,1),clip-path 1.9s cubic-bezier(.7,0,.2,1)}
+.js .ld .hero .bg img{transform:none;clip-path:inset(0 round 0)}
+.js .h1 .w,.js .hsub .w{-webkit-mask-position:100% 0;mask-position:100% 0;translate:0 .5em;
+  transition:-webkit-mask-position 1.25s cubic-bezier(.45,0,.2,1),mask-position 1.25s cubic-bezier(.45,0,.2,1),translate 1.3s var(--ease);transition-delay:var(--d,0s)}
+.js .ld .h1 .w,.js .ld .hsub .w{-webkit-mask-position:0 0;mask-position:0 0;translate:0 0}
+.js .hero .hsub{opacity:1;transform:none}
+.js .gs.hi{transform:translateY(24px) scale(.88)}
+.js .aw .ll,.js .aw .lr{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s cubic-bezier(.45,0,.2,1) calc(var(--d,0s) + .2s)}
+.js .ld .aw .ll,.js .ld .aw .lr{clip-path:inset(0 0 0 0)}
+.js .aw .ac{opacity:0;transition:opacity 1s var(--ease) calc(var(--d,0s) + .7s)}
+.js .ld .aw .ac{opacity:1}
 .js .hi{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}
 .js .ld .hi{opacity:1;transform:none}
-.js .h1 .w{display:inline-block;opacity:0;transform:translateY(.45em);filter:none;transition:opacity .9s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
-.js .ld .h1 .w{opacity:1;transform:none}
 .js .hdr{opacity:0;translate:0 -20px;transition:transform .55s var(--ease),background-color .4s,opacity .8s .2s,translate 1s var(--ease) .2s}
 .js .ld .hdr{opacity:1;translate:0 0}
 
@@ -450,7 +458,13 @@ main{overflow-x:clip}
 /* text on scroll: words fill in reading order, left to right, as the block moves up the screen (one-way: scrolling back keeps it filled).
    JS sets --tp (0 → 1) on the text block and --n (word count); each word reads its own --i. */
 .tf{--tp:1}
-.tf .wi{display:inline-block;--wk:clamp(0,calc((var(--tp)*(var(--n) + 5) - var(--i))/5),1);opacity:calc(.14 + .86*var(--wk));translate:calc((1 - var(--wk))*-3px) 0}
+.tf .wi,.h1 .w,.hsub .w{display:inline-block;padding:.12em .14em .16em .06em;margin:-.12em -.14em -.16em -.06em;
+  -webkit-mask:linear-gradient(90deg,#000 40%,#0000 60%) no-repeat;mask:linear-gradient(90deg,#000 40%,#0000 60%) no-repeat;
+  -webkit-mask-size:250% 100%;mask-size:250% 100%}
+/* a soft-edged wipe runs across each word from the left while it rises into the line */
+.tf .wi{--wk:clamp(0,calc((var(--tp)*(var(--n) + 4) - var(--i))/4),1);
+  -webkit-mask-position:calc((1 - var(--wk))*100%) 0;mask-position:calc((1 - var(--wk))*100%) 0;
+  translate:0 calc((1 - var(--wk))*.42em)}
 @media (prefers-reduced-motion:reduce){[data-s],.hero{--p:1!important;--q:0!important}}
 
 
@@ -1059,12 +1073,13 @@ function k(){var z=parseFloat(document.body.style.zoom)||1;lp.style.zoom=z!==1?1
   }
 
   /* hero title: split into words */
-  var h1=document.getElementById('h1'),d=.45,out='';
-  h1.childNodes.forEach(function(n){
-    if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){out+=' ';return}out+='<span class="w" style="--d:'+d.toFixed(2)+'s">'+w+'</span>';d+=.07})}
-    else{out+='<span class="w it" style="--d:'+d.toFixed(2)+'s">'+n.textContent+'</span>';d+=.1}
-  });
-  h1.innerHTML=out;
+  function splitW(el,d,step){var out='';el.childNodes.forEach(function(n){var it=n.nodeType===1?' it':'';
+    n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){out+=' ';return}out+='<span class="w'+it+'" style="--d:'+d.toFixed(2)+'s">'+w+'</span>';d+=step})});
+    el.innerHTML=out;return d}
+  var h1=document.getElementById('h1'),hd=splitW(h1,.75,.09);
+  var hsb=document.querySelector('.hsub');hsb.style.removeProperty('--d');splitW(hsb,hd+.15,.025);
+  var gsb=document.querySelector('.gs');gsb.style.setProperty('--d',(hd+.55).toFixed(2)+'s');
+  [].slice.call(document.querySelectorAll('.aw')).forEach(function(a,i){a.style.setProperty('--d',(hd+.7+i*.15).toFixed(2)+'s')});
 
   /* progress bars: mockup widths on desktop, proportional below */
   var fls=[].slice.call(document.querySelectorAll('.fl'));
