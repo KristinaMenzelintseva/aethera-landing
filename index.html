@@ -65,7 +65,7 @@ main{overflow-x:clip}
 
 /* ---------- hero ---------- */
 .hero{height:873px;position:relative;overflow:hidden;background:#2a1f1a;color:#fff}
-.hero .bg{position:absolute;inset:-40px 0 -40px 0;will-change:transform}
+.hero .bg{position:absolute;inset:-40px 0 -40px 0;will-change:transform;transform-origin:50% 100%}
 .hero .bg img{width:100%;height:100%;object-fit:fill}
 .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(157.14deg,#140a0a66 48.8%,#140a0a5c 80.66%)}
 .hc{position:absolute;left:50%;top:184px;translate:-50% 0;width:998px;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
@@ -1236,8 +1236,11 @@ function k(){var z=parseFloat(document.body.style.zoom)||1;lp.style.zoom=z!==1?1
     hdr.classList.toggle('dk',y>720*zz-60);
     if(y<400||y<ly-4)hdr.classList.remove('hide');else if(y>ly+4&&!b.classList.contains('menu-open'))hdr.classList.add('hide');ly=y;
     if(R)return;
-    if(y<vh*1.2)hbg.style.transform='translate3d(0,'+(y/zz*.28).toFixed(1)+'px,0)';
-    [[hs,-.08],[rbg,.1],[rock,-.06]].forEach(function(p){var r=rel(p[0].parentNode);if(r.top<vh&&r.top+r.h>0){var c=(r.top+r.h/2-vh/2)/zz,v=Math.max(-36,Math.min(36,c*p[1]));p[0].style.transform='translate3d(0,'+v.toFixed(1)+'px,0)'}});
+    /* hero photo: drifts down a little slower than the page and slowly leans in */
+    if(y<vh*1.2){var hy=y/zz;hbg.style.transform='translate3d(0,'+(hy*.32).toFixed(1)+'px,0) scale('+(1+Math.min(1,hy/873)*.08).toFixed(4)+')'}
+    /* reservation photo: a gentle vertical drift across the whole pass through the screen */
+    var rr=rel(rbg.parentNode);if(rr.top<vh&&rr.top+rr.h>0){var t=Math.max(-1,Math.min(1,(rr.top+rr.h/2-vh/2)/((vh+rr.h)/2)));rbg.style.transform='translate3d(0,'+(t*64).toFixed(1)+'px,0) scale(1.1)'}
+    [[hs,-.08],[rock,-.06]].forEach(function(p){var r=rel(p[0].parentNode);if(r.top<vh&&r.top+r.h>0){var c=(r.top+r.h/2-vh/2)/zz,v=Math.max(-36,Math.min(36,c*p[1]));p[0].style.transform='translate3d(0,'+v.toFixed(1)+'px,0)'}});
     var e=rel(ephi.parentNode);if(e.top<vh&&e.top+e.h>0){var c=Math.max(-1,Math.min(1,(e.top+e.h/2-vh/2)/vh));ephi.style.transform='scale(1.1) translate3d(0,'+(c*-30).toFixed(1)+'px,0)'}
   }
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
