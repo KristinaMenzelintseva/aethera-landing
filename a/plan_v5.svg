@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="219.506" height="196" viewBox="0 0 219.506 196" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Vector 5">
+<path d="M22.506 1.00003L22.506 32.5L13.0061 32.5L13.0061 37L2.00611 37L1.00635 195L75.5061 195L75.506 186.827L140.794 186.827L140.794 137.052H218.506V1L22.506 1.00003Z" fill="url(#pattern0_0_29)" fill-opacity="0.12"/>
+<path d="M22.506 1.00003L22.506 32.5L13.0061 32.5L13.0061 37L2.00611 37L1.00635 195L75.5061 195L75.506 186.827L140.794 186.827L140.794 137.052H218.506V1L22.506 1.00003Z" fill="#DBD4C4"/>
+<path d="M22.506 1.00003L22.506 32.5L13.0061 32.5L13.0061 37L2.00611 37L1.00635 195L75.5061 195L75.506 186.827L140.794 186.827L140.794 137.052H218.506V1L22.506 1.00003Z" stroke="#95785B" stroke-width="2"/>
+</g>
+<defs>
+<pattern id="pattern0_0_29" patternUnits="userSpaceOnUse" patternTransform="matrix(6.6976 0 0 6.6976 1.00635 1)" preserveAspectRatio="none" viewBox="0 0 7.36 7.36" width="1" height="1">
+<use xlink:href="#pattern0_0_29_inner" transform="translate(-7.36 -7.36)"/>
+<use xlink:href="#pattern0_0_29_inner" transform="translate(0 -7.36)"/>
+<use xlink:href="#pattern0_0_29_inner" transform="translate(-7.36 0)"/>
+<g id="pattern0_0_29_inner">
+<circle id="Ellipse 7" cx="4" cy="4" r="4" fill="white"/>
+</g>
+</pattern></defs>
+</svg>

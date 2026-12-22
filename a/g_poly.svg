@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="300.441" height="299.651" viewBox="0 0 300.441 299.651" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-8.64267e-06" y="-1.19209e-07" width="300.441" height="299.651"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(57.14px);clip-path:url(#bgblur_0_0_5_clip_path);height:100%;width:100%"></div></foreignObject><g id="Polygon 1" filter="url(#filter0_dd_0_5)" data-figma-bg-blur-radius="114.286">
+<path d="M131.069 9.64285C131.454 8.97619 132.416 8.97619 132.801 9.64285L135.733 14.7221C136.156 15.4537 135.537 16.347 134.703 16.2085L132.098 15.7756C131.99 15.7576 131.879 15.7576 131.77 15.7756L129.166 16.2085C128.333 16.347 127.714 15.4536 128.136 14.722L131.069 9.64285Z" fill="#9DC617" fill-opacity="0.72"/>
+</g>
+<defs>
+<filter id="filter0_dd_0_5" x="-8.64267e-06" y="-1.19209e-07" width="300.441" height="299.651" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="18.2857" dy="137.143"/>
+<feGaussianBlur stdDeviation="73.1429"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.00784314 0 0 0 0 0.321569 0 0 0 0 0.321569 0 0 0 0.04 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_5"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="100.571"/>
+<feGaussianBlur stdDeviation="36.5714"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.143333 0 0 0 0 0.143333 0 0 0 0 0.143333 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_5" result="effect2_dropShadow_0_5"/>
+<feBlend mode="normal" in="BackgroundImageFix" in2="effect2_dropShadow_0_5" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+</filter>
+<clipPath id="bgblur_0_0_5_clip_path" transform="translate(8.64267e-06 1.19209e-07)"><path d="M131.069 9.64285C131.454 8.97619 132.416 8.97619 132.801 9.64285L135.733 14.7221C136.156 15.4537 135.537 16.347 134.703 16.2085L132.098 15.7756C131.99 15.7576 131.879 15.7576 131.77 15.7756L129.166 16.2085C128.333 16.347 127.714 15.4536 128.136 14.722L131.069 9.64285Z"/>
+</clipPath></defs>
+</svg>

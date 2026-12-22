@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="308.971" height="308.971" viewBox="0 0 308.971 308.971" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-5.72205e-06" y="0" width="308.971" height="308.971"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(57.14px);clip-path:url(#bgblur_0_0_48_clip_path);height:100%;width:100%"></div></foreignObject><g id="Ellipse 19" filter="url(#filter0_dd_0_48)" data-figma-bg-blur-radius="114.286">
+<circle cx="136.2" cy="17.3425" r="8.19965" fill="#5F5D5D" fill-opacity="0.12"/>
+</g>
+<defs>
+<filter id="filter0_dd_0_48" x="-5.72205e-06" y="0" width="308.971" height="308.971" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="18.2857" dy="137.143"/>
+<feGaussianBlur stdDeviation="73.1429"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.00784314 0 0 0 0 0.321569 0 0 0 0 0.321569 0 0 0 0.04 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_48"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="100.571"/>
+<feGaussianBlur stdDeviation="36.5714"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.143333 0 0 0 0 0.143333 0 0 0 0 0.143333 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_48" result="effect2_dropShadow_0_48"/>
+<feBlend mode="normal" in="BackgroundImageFix" in2="effect2_dropShadow_0_48" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+</filter>
+<clipPath id="bgblur_0_0_48_clip_path" transform="translate(5.72205e-06 0)"><circle cx="136.2" cy="17.3425" r="8.19965"/>
+</clipPath></defs>
+</svg>
